@@ -25,8 +25,3 @@ The system is made up of multiple coordinated repositories:
 Each client connects to the backend via GraphQL, and the backend handles blockchain interaction and rewards.
 
 
-### This 
-
-ssh ubuntu@172.16.10.194 -oProxyCommand="ssh ubuntu@172.16.0.17  -i ./.ssh/php-db-migr8 -W %h:%p" -i ./.ssh/php-db-migr8
-
-ssh ubuntu@172.16.10.240 -oProxyCommand="ssh ubuntu@172.16.0.17  -i ./.ssh/php-db-migr8 -W %h:%p" -i ./.ssh/php-db-migr8
