@@ -14,8 +14,15 @@ There are two (2) entries in /etc/crontab
 
 `#*/3 *   * * *   root    bash /home/ubuntu/peer_cd/mintbot/scripts/mint.sh >> /var/log/mintlog/mint.log 2>&1`
 
+```
+#
+# clean the logs from mint bot every day at 02:00
+0 2   * * *   root    bash /home/ubuntu/peer_cd/mintbot/scripts/mintbot_log_clean.sh >> /var/log/mintlog/mint.log 2>&1
+```
+
 - One is for daily run at 10:00 (0 10 ...)
 - The other is for testing every 3 minuets
+- A log rotate script to clear out the logs and they get numerous at 3min intervals.
 
 #### There is a third entry related as to be for log rotation and running of a simple script for mintbots logs.
 There is another set of logs for in `/var/log/mintlog/events.log` 
