@@ -18,6 +18,7 @@ The system is made up of multiple coordinated repositories:
 |----------|-------------|
 | [`peer_backend`](https://github.com/peer-network/peer_backend) | Main GraphQL API: users, content, chat, wallet, moderation |
 | [`peer_backend_CI/CD`](https://github.com/peer-network/peer_backend_ci-cd) | Main DevOps repository |
+| [`peer_cd`](https://github.com/peer-network/peer_cd) | This repo |
 
 Each client connects to the backend via GraphQL, and the backend handles blockchain interaction and rewards.
 
@@ -62,4 +63,13 @@ The (local server is beta_testing jumphost) is is where a local copy of of this 
 
 ### How to create a new project for Peer CD
  
-
+1. Contact the Administrator of the repo.
+2. Explain what is needed with the new project.
+  - Limitation: The source code needs to be in a single parent directory, other child directories can be used.
+  - The target location will be needed.
+  - Logs placement need to be defined (`var/log/...`) or in the project directory.
+3. Create new directory in the repo.  
+4. Add code
+5. Create wiki page detailed the functions of the project, any extra dependencies needed, and extra useful information.
+6. Push to `dev`
+6. Deploy and test. 
