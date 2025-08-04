@@ -51,8 +51,15 @@ The directory structure is:
 |----------|-------------|
 |- `mintbot` | Mining token system check runs once a day at 10:00 CET |
 |- `monitor-stack` | Postman check for the backend updates |
-|- `php_webhook` | PHP Datebase monitory |
+|- `php_webhook` | PHP Datebase monitor |
 |- `Python3_webhook` & `peer_cd_test_deploy`| This is the deployment code for Peer CD |
 
+#### Python3_webhook & peer_cd_test_deploy
+These directories contain the webhook for this repo.  The webhook listens for a "push" to Github.  Then the script sorts the target directory and then calls the peer test and deploy script to perforem unit tests (Linting for now) and rsync to the remote servers.
+The (local server is beta_testing jumphost) is is where a local copy of of this repo and active scripts resides.
 
+## For DevOps
+
+### How to create a new project for Peer CD
+ 
 
