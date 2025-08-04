@@ -116,6 +116,17 @@ The /opt/application/ directory
 There is are ssh-keys to allow the transfer to the update to the remote servers. rsync-key  
 This key will only push github changes to the needed places. 
 
+|Target Project Entry | Python3_webhook |
+|----------|-------------|
+| **Key** | **Value** |
+|'source_dir'| 'Python3_webhook' |
+|'target_server'| 'local' or _hostname 'monitor'_ |
+|'target_path'| '~/myenv/peer_cd/Python3_webhook' |
+|'user'| 'ubuntu'|
+|'ip'| None, or _IP of the target server_ |
+|'description'| 'Python webhook to local server' |
+|'excludes'| [] or _[ '.env','secrets/*','logs/*', or other ]_|
+
 
 ```
 # Directory-specific deployment configuration
@@ -170,7 +181,17 @@ DEPLOYMENT_MAPPINGS = {
         'excludes': []
     }
 }
+```
 
+|Test settings | python |
+|----------|-------------|
+| **Key** | **Value** |
+|'enabled'| 'True' or 'False' |
+|'extension'| what file type to test |
+|'test command| file to run _(a bash script that runs python to test syntax)_ |
+| 'timeout'| number of seconds to wait |
+
+```
 # Test configuration (unchanged)
 TEST_CONFIGS = {
     'python': {
