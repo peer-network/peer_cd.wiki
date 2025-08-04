@@ -1,6 +1,6 @@
 # Welcome to Continuous Deployment (CD) Wiki for **Peer Network** 
 
-### This page serves as the single orientation/explainer point for **new developers**, and **internal contributors**, working across the project’s backend.
+### This page serves as the single orientation/explainer point for DevOps and Administrators for Peer.
 
 ---
 
@@ -17,11 +17,42 @@ The system is made up of multiple coordinated repositories:
 | Component | Description |
 |----------|-------------|
 | [`peer_backend`](https://github.com/peer-network/peer_backend) | Main GraphQL API: users, content, chat, wallet, moderation |
-| [`peer_android_frontend`](https://github.com/peer-network/peer_android_frontend) | Kotlin-based native Android app |
-| [`peer_ios_frontend`](https://github.com/peer-network/peer_ios_frontend) | Swift-based native iOS app |
-| [`peer_web_frontend`](https://github.com/peer-network/peer_web_frontend) | Web client for browser access |
-| [`solana_client`](https://github.com/peer-network/solana_client) | Blockchain integration via Solana smart contracts |
+| [`peer_backend_CI/CD`](https://github.com/peer-network/peer_backend_ci-cd) | Main DevOps repository |
 
 Each client connects to the backend via GraphQL, and the backend handles blockchain interaction and rewards.
+
+## Peer CD
+
+This repo is to facilitate automatic updates to the other back-end servers from DevOps.  This allows DevOps to push to this repo and have those changes apply to the **testing** environment of Peer.  There is a webhook monitoring this repo for any pushs to `dev` branch. The `main` branch pushes to **production** (when verified). 
+
+The setup of the repo is part of how the webhook work and the placement of the scrips from DevOps.  
+
+Each directory has a point where the code is copied (`rsync`) remotely or locally. 
+
+## Format of Peer CD
+
+As of 04.08.2025
+The directory structure is:
+
+```.
+├── mintbot
+│   ├── scripts
+│   └── secrets
+├── monitoring-stack
+│   ├── postman_collection
+│   └── scripts
+├── peer_cd_test_deploy
+├── php-webhook
+└── Python3_webhooK
+```
+
+### The current main projects are 
+| Project | Description |
+|----------|-------------|
+|- `mintbot` | Mining token system check runs once a day at 10:00 CET |
+|- `monitor-stack` | Postman check for the backend updates |
+|- `php_webhook` | PHP Datebase monitory |
+|- `Python3_webhook` & `peer_cd_test_deploy`| This is the deployment code for Peer CD |
+
 
 
