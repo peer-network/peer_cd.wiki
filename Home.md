@@ -116,7 +116,13 @@ The /opt/application/ directory
 There is are ssh-keys to allow the transfer to the update to the remote servers. rsync-key  
 This key will only push github changes to the needed places. 
 
-|Target Project Entry | Python3_webhook |
+## Json file for the Data.
+Please edit this file to add and or change target servers and endpoints.
+There are 2 sections for this test and deploy:
+
+### First, the target directory locations and the remote servers.
+
+|Target Project Entry | example values |
 |----------|-------------|
 | **Key** | **Value** |
 |'source_dir'| 'Python3_webhook' |
@@ -127,90 +133,92 @@ This key will only push github changes to the needed places.
 |'description'| 'Python webhook to local server' |
 |'excludes'| [] or _[ '.env','secrets/*','logs/*', or other ]_|
 
+### Second, the test scripts and what is being linted.
 
-```
-# Directory-specific deployment configuration
-DEPLOYMENT_MAPPINGS = {
-    'Python3_webhook': {
-        'source_dir': 'Python3_webhook',
-        'target_server': 'local',
-        'target_path': '~/myenv/peer_cd/Python3_webhook',
-        'user': 'ubuntu',
-        'ip': None,  # Local deployment
-        'description': 'Python webhook to local server',
-        'excludes': []
-    },
-    'peer_cd_test_deploy': {
-        'source_dir': 'peer_cd_test_deploy',
-        'target_server': 'local',
-        'target_path': '/opt/application/peer_cd_test_deploy',
-        'user': 'ubuntu',
-        'ip': None,  # Local deployment
-        'description': 'Test deployment files to local server',
-        'excludes': []
-    },
-    'monitoring-stack': {
-        'source_dir': 'monitoring-stack',
-        'target_server': 'monitor',
-        'target_path': '/home/ubuntu/peer_cd/monitoring-stack',
-        'user': 'ubuntu',
-        'ip': '172.16.0.20',
-        'description': 'Monitoring stack to monitor server',
-        'excludes': []
-    },
-    'mintbot': {
-        'source_dir': 'mintbot',
-        'target_server': 'monitor',
-        'target_path': '/home/ubuntu/peer_cd/mintbot',
-        'user': 'ubuntu',
-        'ip': '172.16.0.20',
-        'description': 'Monitoring for gem token queries',
-        'excludes': [
-            '.env',
-            'secrets/*',
-            'logs/*'
-            ]
-    },
-    'php-webhook': {
-        'source_dir': 'php-webhook',
-        'target_server': 'deploy-server',
-        'target_path': '/home/ubuntu/deploy-scripts',
-        'user': 'ubuntu',
-        'ip': '172.16.10.194',
-        'description': 'PHP webhook to deploy server',
-        'excludes': []
-    }
-}
-```
-
-|Test settings | python |
+|Test settings | Notes |
 |----------|-------------|
 | **Key** | **Value** |
 |'enabled'| 'True' or 'False' |
 |'extension'| what file type to test |
 |'test command| file to run _(a bash script that runs python to test syntax)_ |
 | 'timeout'| number of seconds to wait |
-
 ```
-# Test configuration (unchanged)
-TEST_CONFIGS = {
-    'python': {
-        'enabled': True,
-        'extension': '.py',
-        'command': ['bash', 'test_python.sh'],
-        'timeout': 60
+{ 
+    "DEPLOYMENT_MAPPINGS": {
+        "Python3_webhook": {
+            "source_dir": "Python3_webhook",
+            "target_server": "local",
+            "target_path": "~/myenv/peer_cd/Python3_webhook",
+            "user": "ubuntu",
+            "ip": null,  
+            "_note": "** For local deployment **",
+            "description": "Python webhook to local server",
+            "excludes": []
+        },
+        "peer_cd_test_deploy": {
+            "source_dir": "peer_cd_test_deploy",
+            "target_server": "local",
+            "target_path": "/opt/application/peer_cd_test_deploy",
+            "user": "ubuntu",
+            "ip": null,
+            "_note": "** For local deployment **",
+            "description": "Test deployment files to local server",
+            "excludes": []
+        },
+        "monitoring-stack": {
+            "source_dir": "monitoring-stack",
+            "target_server": "monitor",
+            "target_path": "/home/ubuntu/peer_cd/monitoring-stack",
+            "user": "ubuntu",
+            "ip": "172.16.0.20",
+            "_note": "For Test Monitor",
+            "description": "Monitoring stack to monitor server",
+            "excludes": []
+        },
+        "mintbot": {
+            "source_dir": "mintbot",
+            "target_server": "monitor",
+            "target_path": "/home/ubuntu/peer_cd/mintbot",
+            "user": "ubuntu",
+            "ip": "172.16.0.20",
+            "_note": "For Test Monitor",
+            "description": "Monitoring for gem token queries",
+            "excludes": [
+                ".env",
+                "secrets/*",
+                "logs/*"
+            ]
+        },
+        "php-webhook": {
+            "source_dir": "php-webhook",
+            "target_server": "deploy-server",
+            "target_path": "/home/ubuntu/deploy-scripts",
+            "user": "ubuntu",
+            "ip": "172.16.10.194",
+            "_note": "For Test Backend",
+            "description": "PHP webhook to deploy server",
+            "excludes": []
+        }
     },
-    'php': {
-        'enabled': True,
-        'extension': '.php',
-        'command': ['bash', 'test_php.sh'],
-        'timeout': 60
-    },
-    'bash': {
-        'enabled': True,
-        'extension': '.sh',
-        'command': ['bash', 'test_bash.sh'],
-        'timeout': 60
+    "TEST_CONFIGS": {
+        "python": {
+            "enabled": true,
+            "extension": ".py",
+            "command": ["bash", "test_python.sh"],
+            "timeout": 60
+        },
+        "php": {
+            "enabled": true,
+            "extension": ".php",
+            "command": ["bash", "test_php.sh"],
+            "timeout": 60
+        },
+        "bash": {
+            "enabled": true,
+            "extension": ".sh",
+            "command": ["bash", "test_bash.sh"],
+            "timeout": 60
+        }
     }
 }
 ```
