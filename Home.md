@@ -32,6 +32,8 @@ Each directory has a point where the code is copied (`rsync`) remotely or locall
 
 ## Format of Peer CD
 
+Each directory contains a project.  The project needs to have all of the files: data, config, scripts, environment, and other.  One can have sub-directories in there as well (examples above).  If you have files that should not be versioned (`.env` or secrets), then document them in the wiki or have a text explaining what files do what.  Please be clear in what you want so we can help make your project work.
+
 As of 04.08.2025
 The directory structure is:
 
@@ -46,6 +48,24 @@ The directory structure is:
 ├── php-webhook
 └── Python3_webhooK
 ```
+
+Here is an example of tracked directories.  For `mintbot` there is a large set of logs that are not versioned, but need to be known.  Logs is a important part of the project and needs to be noted.
+```
+├── mintbot
+│   ├── logs
+│   │   ├── mint_20250728094801
+│   │   ├── mint_20250728111201
+│   │   ├── mint_20250728111501
+...
+│   │   ├── mint_20250809100001
+│   │   ├── mint_20250810100001
+│   │   └── mint_20250811100001
+│   ├── scripts
+│   └── secrets
+
+```
+
+
 
 ### The current main projects are 
 | Project | Description |
